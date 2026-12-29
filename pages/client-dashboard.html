@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Client Dashboard | FreelanceSafe</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body class="dashboard-body">
+
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar">
+
+        <a href="../index.html" class="dashboard-logo">
+            Freelance<span>Safe</span>
+        </a>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">C</div>
+            <h3 id="sidebarName">Client</h3>
+            <p>Client Account</p>
+        </div>
+
+        <nav class="dashboard-nav">
+
+            <a href="client-dashboard.html" class="active">
+                Dashboard
+            </a>
+
+            <a href="projects.html">
+                My Projects
+            </a>
+
+            <a href="freelancers.html">
+                Find Freelancers
+            </a>
+
+            <a href="contact.html">
+                Support
+            </a>
+
+            <a href="../index.html">
+                Visit Website
+            </a>
+
+        </nav>
+
+        <button id="logoutButton" class="logout-button">
+            Logout
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN DASHBOARD -->
+    <main class="dashboard-main">
+
+        <!-- TOP BAR -->
+        <header class="dashboard-topbar">
+
+            <div>
+                <h1>Client Dashboard</h1>
+
+                <p>
+                    Manage your projects and find talented freelancers.
+                </p>
+            </div>
+
+            <div class="topbar-profile">
+
+                <span class="user-avatar small-avatar">C</span>
+
+                <span id="topbarName">Client</span>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="dashboard-welcome">
+
+            <div>
+
+                <p>WELCOME BACK!</p>
+
+                <h2>
+                    Hello, <span id="welcomeName">Client</span> 👋
+                </h2>
+
+                <p>
+                    Ready to bring your next project to life?
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">📁</div>
+
+                <h3>My Projects</h3>
+
+                <p>Coming soon</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">📨</div>
+
+                <h3>Received Proposals</h3>
+
+                <p>Coming soon</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">👨‍💻</div>
+
+                <h3>Hired Freelancers</h3>
+
+                <p>Coming soon</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">💬</div>
+
+                <h3>Messages</h3>
+
+                <p>Coming soon</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- DASHBOARD ACTIONS -->
+        <section class="dashboard-content">
+
+            <div class="dashboard-panel">
+
+                <h2>Post a New Project</h2>
+
+                <p>
+                    Share your project requirements and
+                    connect with talented freelancers.
+                </p>
+
+                <a href="projects.html" class="dashboard-action">
+                    Post Project →
+                </a>
+
+            </div>
+
+
+            <div class="dashboard-panel">
+
+                <h2>Find Skilled Freelancers</h2>
+
+                <p>
+                    Explore freelancer profiles and find
+                    the right professional for your project.
+                </p>
+
+                <a href="freelancers.html" class="dashboard-action">
+                    Find Freelancers →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+
+            © 2026 FreelanceSafe. All rights reserved.
+
+        </footer>
+
+    </main>
+
+
+    <!-- DASHBOARD JAVASCRIPT -->
+    <script>
+
+        // Get logged-in user
+        const savedUser = localStorage.getItem("freelancesafeUser");
+
+        if (!savedUser) {
+
+            window.location.href = "login.html";
+
+        } else {
+
+            try {
+
+                const user = JSON.parse(savedUser);
+
+                // Only clients can access this dashboard
+                if (user.user_type !== "client") {
+
+                    window.location.href =
+                        user.user_type === "freelancer"
+                            ? "freelancer-dashboard.html"
+                            : "login.html";
+
+                } else {
+
+                    const name = user.full_name || "Client";
+
+                    document.getElementById("welcomeName").textContent = name;
+
+                    document.getElementById("sidebarName").textContent = name;
+
+                    document.getElementById("topbarName").textContent = name;
+
+                    document.querySelectorAll(".user-avatar").forEach(function (avatar) {
+
+                        avatar.textContent = name.charAt(0).toUpperCase();
+
+                    });
+
+                }
+
+            } catch (error) {
+
+                localStorage.removeItem("freelancesafeUser");
+
+                window.location.href = "login.html";
+
+            }
+
+        }
+
+
+        // LOGOUT
+        document.getElementById("logoutButton").addEventListener("click", function () {
+
+            localStorage.removeItem("freelancesafeUser");
+
+            window.location.href = "login.html";
+
+        });
+
+    </script>
+
+</body>
+</html>

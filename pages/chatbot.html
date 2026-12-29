@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FreelanceSafe | AI Support Assistant</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/chatbot.css">
+</head>
+
+<body>
+
+    <header class="chat-page-header">
+        <a href="../index.html" class="chat-logo">
+            Freelance<span>Safe</span>
+        </a>
+
+        <a href="../index.html" class="back-home">
+            ← Back to Home
+        </a>
+    </header>
+
+    <main class="chat-page">
+
+        <section class="chatbot-container">
+
+            <!-- CHAT HEADER -->
+            <div class="chatbot-header">
+
+                <div class="assistant-profile">
+                    <div class="assistant-avatar">FS</div>
+
+                    <div>
+                        <h2>FreelanceSafe Assistant</h2>
+
+                        <p>
+                            <span class="online-dot"></span>
+                            Online • Here to help
+                        </p>
+                    </div>
+                </div>
+
+                <button id="clearChat" class="clear-chat" type="button"
+                    title="Clear conversation">
+                    ↻
+                </button>
+
+            </div>
+
+            <!-- CHAT BODY -->
+            <div id="chatMessages" class="chat-messages">
+
+                <div class="welcome-area">
+
+                    <div class="welcome-icon">✦</div>
+
+                    <h2>Hello! Welcome to FreelanceSafe.</h2>
+
+                    <p>
+                        I'm your support assistant. Ask me anything
+                        about registration, projects, freelancers
+                        or using our platform.
+                    </p>
+
+                </div>
+
+                <div class="bot-message">
+                    How can I help you today?
+                </div>
+
+            </div>
+
+            <!-- QUICK QUESTIONS -->
+            <div class="quick-questions">
+
+                <p>Frequently asked questions</p>
+
+                <button type="button" class="quick-question">
+                    How can I register?
+                </button>
+
+                <button type="button" class="quick-question">
+                    How do I find freelancers?
+                </button>
+
+                <button type="button" class="quick-question">
+                    How do payments work?
+                </button>
+
+            </div>
+
+            <!-- MESSAGE INPUT -->
+            <form id="chatForm" class="chat-input-area">
+
+                <input
+                    type="text"
+                    id="userMessage"
+                    placeholder="Write your message here..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" class="send-button">
+                    Send ➤
+                </button>
+
+            </form>
+
+            <div class="chat-footer">
+                Powered by FreelanceSafe Support
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="../js/chatbot.js"></script>
+
+</body>
+</html>

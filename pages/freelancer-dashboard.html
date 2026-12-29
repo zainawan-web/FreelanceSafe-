@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freelancer Dashboard | FreelanceSafe</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body class="dashboard-body">
+
+    <aside class="dashboard-sidebar">
+
+        <a href="../index.html" class="dashboard-logo">
+            Freelance<span>Safe</span>
+        </a>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">F</div>
+            <h3 id="sidebarName">Freelancer</h3>
+            <p>Freelancer Account</p>
+        </div>
+
+        <nav class="dashboard-nav">
+            <a href="freelancer-dashboard.html" class="active">Dashboard</a>
+            <a href="freelancers.html">Explore Freelancers</a>
+            <a href="projects.html">Find Projects</a>
+            <a href="contact.html">Support</a>
+            <a href="../index.html">Visit Website</a>
+        </nav>
+
+        <button id="logoutButton" class="logout-button">
+            Logout
+        </button>
+
+    </aside>
+
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+            <div>
+                <h1>Freelancer Dashboard</h1>
+                <p>Manage your freelance journey with FreelanceSafe.</p>
+            </div>
+
+            <div class="topbar-profile">
+                <span class="user-avatar small-avatar">F</span>
+                <span id="topbarName">Freelancer</span>
+            </div>
+        </header>
+
+
+        <section class="dashboard-welcome">
+            <div>
+                <p>WELCOME BACK!</p>
+                <h2>Hello, <span id="welcomeName">Freelancer</span> 👋</h2>
+                <p>Ready to find your next great opportunity?</p>
+            </div>
+        </section>
+
+
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">📁</div>
+                <h3>Available Projects</h3>
+                <p>Coming soon</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📨</div>
+                <h3>My Proposals</h3>
+                <p>Coming soon</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <h3>Total Earnings</h3>
+                <p>Coming soon</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">💬</div>
+                <h3>Messages</h3>
+                <p>Coming soon</p>
+            </div>
+
+        </section>
+
+
+        <section class="dashboard-content">
+
+            <div class="dashboard-panel">
+                <h2>Find Your Next Project</h2>
+                <p>
+                    Explore opportunities and discover projects
+                    that match your skills.
+                </p>
+
+                <a href="projects.html" class="dashboard-action">
+                    Explore Projects →
+                </a>
+            </div>
+
+            <div class="dashboard-panel">
+                <h2>Complete Your Profile</h2>
+                <p>
+                    A professional profile helps clients
+                    understand your skills and experience.
+                </p>
+
+                <a href="contact.html" class="dashboard-action">
+                    Get Support →
+                </a>
+            </div>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            © 2026 FreelanceSafe. All rights reserved.
+        </footer>
+
+    </main>
+
+
+    <script>
+        // Get logged-in user information
+        const savedUser = localStorage.getItem("freelancesafeUser");
+
+        if (!savedUser) {
+            window.location.href = "login.html";
+        } else {
+            try {
+                const user = JSON.parse(savedUser);
+
+                if (user.user_type !== "freelancer") {
+                    window.location.href =
+                        user.user_type === "client"
+                            ? "client-dashboard.html"
+                            : "login.html";
+                } else {
+                    const name = user.full_name || "Freelancer";
+
+                    document.getElementById("welcomeName").textContent = name;
+                    document.getElementById("sidebarName").textContent = name;
+                    document.getElementById("topbarName").textContent = name;
+
+                    document.querySelectorAll(".user-avatar").forEach(function (avatar) {
+                        avatar.textContent = name.charAt(0).toUpperCase();
+                    });
+                }
+
+            } catch (error) {
+                localStorage.removeItem("freelancesafeUser");
+                window.location.href = "login.html";
+            }
+        }
+
+        // Logout
+        document.getElementById("logoutButton").addEventListener("click", function () {
+            localStorage.removeItem("freelancesafeUser");
+            window.location.href = "login.html";
+        });
+    </script>
+
+</body>
+</html>
