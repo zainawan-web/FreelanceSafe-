@@ -1,20 +1,51 @@
 
-from flask import Flask, jsonify, request
+import os
+from pathlib import Path
+
+from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 from werkzeug.security import generate_password_hash, check_password_hash
+
 from db import get_db_connection
+
+
+# =====================================
+# FLASK CONFIGURATION
+# =====================================
 
 app = Flask(__name__)
 CORS(app)
 
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+# =====================================
+# WEBSITE FRONTEND ROUTES
+# =====================================
 
 @app.route("/")
 def home():
-    return jsonify({
-        "message": "Welcome to FreelanceSafe Backend!",
-        "status": "Backend is running successfully"
-    })
+    return send_from_directory(BASE_DIR, "index.html")
 
+
+@app.route("/pages/<path:filename>")
+def pages(filename):
+    return send_from_directory(BASE_DIR / "pages", filename)
+
+
+@app.route("/css/<path:filename>")
+def css(filename):
+    return send_from_directory(BASE_DIR / "css", filename)
+
+
+@app.route("/js/<path:filename>")
+def javascript(filename):
+    return send_from_directory(BASE_DIR / "js", filename)
+
+
+# =====================================
+# TEST API
+# =====================================
 
 @app.route("/api/test")
 def test():
@@ -23,6 +54,10 @@ def test():
         "message": "FreelanceSafe API is working!"
     })
 
+
+# =====================================
+# USER REGISTRATION API
+# =====================================
 
 @app.route("/api/register", methods=["POST"])
 def register():
@@ -99,8 +134,15 @@ def register():
     finally:
         if cursor:
             cursor.close()
+
         if connection and connection.is_connected():
             connection.close()
+
+
+# =====================================
+# USER LOGIN API
+# =====================================
+
 @app.route("/api/login", methods=["POST"])
 def login():
     data = request.get_json(silent=True) or {}
@@ -161,6 +203,11 @@ def login():
 
         if connection and connection.is_connected():
             connection.close()
+
+
+# =====================================
+# CONTACT FORM API
+# =====================================
 
 @app.route("/api/contact", methods=["POST"])
 def contact():
@@ -234,13 +281,13 @@ def contact():
         if connection and connection.is_connected():
             connection.close()
 
+
 # =====================================
 # FREELANCESAFE FAQ CHATBOT API
 # =====================================
 
 @app.route("/api/chatbot", methods=["POST"])
 def chatbot():
-
     data = request.get_json(silent=True) or {}
 
     question = data.get("question", "").strip().lower()
@@ -281,5 +328,10 @@ def chatbot():
     })
 
 
+# =====================================
+# RUN APPLICATION
+# =====================================
+
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port, debug=False)
